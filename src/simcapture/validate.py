@@ -7,9 +7,10 @@ so they run the same on the GPU machine, on a laptop and in CI.
 - trajectory: joints within limits, finite, and without velocity spikes
 - task: the target was lifted and ended in the place zone
 - collisions: the arm never touched the table or a distractor
-- alignment: the action at step t is what the joints reach next, and the
-  end effector, projected into each camera, lands on the robot in the
-  segmentation with a matching depth
+- alignment: the joints move the way the action at step t points; the end
+  effector, projected into each camera, lands on the robot in the
+  segmentation at its depth or behind a nearer part of the robot; and the
+  images were taken at the same instant as the state (see image_sync)
 """
 
 from __future__ import annotations
@@ -27,6 +28,9 @@ ROBOT_HIT_N = 5.0
 PIXEL_RADIUS = 6
 DEPTH_TOL_M = 0.10
 MIN_ON_ROBOT = 0.8
+SYNC_MOVE_M = 0.01
+SYNC_TOL_M = 0.015
+ACTION_COS = 0.3
 
 
 def files(ep: Episode) -> list[str]:
@@ -130,13 +134,20 @@ def alignment(ep: Episode) -> list[str]:
     q, a = ep.col("joint_pos"), ep.col("action")
     arm = slice(0, 7)
     if len(q) > 3:
-        # The arm should be closer to what was commanded at t one step later
-        # than it was at t. A shifted action column breaks this.
-        now = np.abs(q[:-1, arm] - a[:-1, arm]).sum(axis=1)
-        nxt = np.abs(q[1:, arm] - a[:-1, arm]).sum(axis=1)
-        moving = now > 1e-3
-        if moving.sum() >= 5 and np.mean(nxt[moving] <= now[moving] + 1e-4) < 0.9:
-            out.append("joint states do not follow the actions one step later")
+        # The command at t leads the state, so on average the joints move
+        # towards it next (gripping and settling add motion no command asked
+        # for). Actions taken from earlier steps point back along the path.
+        lead = a[:-1, arm] - q[:-1, arm]
+        step = q[1:, arm] - q[:-1, arm]
+        moving = np.abs(step).sum(axis=1) > 1e-3
+        cos = (lead * step).sum(axis=1) / (
+            np.linalg.norm(lead, axis=1) * np.linalg.norm(step, axis=1) + 1e-12
+        )
+        if moving.sum() >= 5 and float(np.mean(cos[moving])) < ACTION_COS:
+            out.append(
+                f"joint states do not move the way the actions point (mean cosine"
+                f" {float(np.mean(cos[moving])):.2f})"
+            )
     ee = ep.col("ee_pose")[:, :3]
     robot_ids = set(ep.meta["segmentation"]["robot_ids"])
     for cam, info in ep.meta["cameras"].items():
@@ -156,10 +167,72 @@ def alignment(ep: Episode) -> list[str]:
             x0, x1 = max(0, int(u) - PIXEL_RADIUS), int(u) + PIXEL_RADIUS + 1
             patch_ids, patch_d = seg[y0:y1, x0:x1], depth[y0:y1, x0:x1]
             on = np.isin(patch_ids, list(robot_ids))
-            if on.any() and np.min(np.abs(patch_d[on] - z)) < DEPTH_TOL_M:
+            # Robot at the point's depth, or another part of the robot in front of it.
+            if on.any() and np.min(patch_d[on] - z) < DEPTH_TOL_M:
                 hits += 1
         if total >= 4 and hits / total < MIN_ON_ROBOT:
             out.append(f"{cam}: the end effector lands on the robot in {hits} of {total} frames")
+    return out + image_sync(ep)
+
+
+def rotation(q: np.ndarray) -> np.ndarray:
+    w, x, y, z = q
+    return np.array(
+        [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ]
+    )
+
+
+def image_sync(ep: Episode) -> list[str]:
+    """Back-project the end-effector link's pixels with their depth and express
+    them in that link's own frame, using the recorded pose. When images and
+    state come from the same instant those points stay put while the arm
+    moves; an offset of a frame makes them swing by the distance the arm
+    travels in a frame. Pairing each image with the pose one frame earlier or
+    later must not hold the points stiller than pairing it with its own."""
+    link = "robot/" + ep.meta["robot"]["ee_link"]
+    ids = [int(i) for i, n in ep.meta["segmentation"]["labels"].items() if n == link]
+    pose = ep.col("ee_pose")
+    n = len(pose)
+    moving = [
+        k for k in range(1, n - 1) if np.linalg.norm(pose[k, :3] - pose[k - 1, :3]) >= SYNC_MOVE_M
+    ]
+    out = []
+    for cam, info in ep.meta["cameras"].items():
+        if "cam_from_world" not in info:
+            continue  # a camera on the hand moves with the link it would measure
+        K = np.asarray(info["K"])
+        world_from_cam = np.linalg.inv(np.asarray(info["cam_from_world"]))
+        local: dict[int, list[np.ndarray]] = {-1: [], 0: [], 1: []}
+        for k in moving:
+            depth = ep.depth(cam, k)
+            ys, xs = np.nonzero(np.isin(ep.seg(cam, k), ids) & (depth > 0))
+            if len(xs) < 20:
+                continue
+            z = depth[ys, xs]
+            pts = np.stack(
+                [(xs - K[0, 2]) * z / K[0, 0], (ys - K[1, 2]) * z / K[1, 1], z, np.ones_like(z)]
+            )
+            pw = (world_from_cam @ pts)[:3].T
+            for lag in local:
+                p = pose[k - lag]
+                local[lag].append(((pw - p[:3]) @ rotation(p[3:7])).mean(axis=0))
+        if len(local[0]) < 5:
+            continue
+        spread = {
+            lag: float(np.median(np.linalg.norm(c - np.median(c, axis=0), axis=1)))
+            for lag, c in ((lag, np.array(v)) for lag, v in local.items())
+        }
+        off = min(spread[-1], spread[1])
+        if spread[0] > SYNC_TOL_M or spread[0] > off:
+            out.append(
+                f"{cam}: images and state are out of step (the end effector link moves"
+                f" {spread[0] * 1000:.0f} mm in its own frame, {off * 1000:.0f} mm when"
+                " paired a frame off)"
+            )
     return out
 
 

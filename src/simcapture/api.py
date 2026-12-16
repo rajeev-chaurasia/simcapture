@@ -46,26 +46,44 @@ def overview() -> dict[str, Any]:
     by: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
         by[r["scene_id"]].append(r)
-    scenes = [{"scene_id": s, "family": v[0]["family"], "layout": v[0]["layout"],
-               "episodes": len(v), "passed": sum(x["passed"] for x in v),
-               "frames": sum(x["frames"] for x in v), "thumb_episode": v[0]["episode_id"]}
-              for s, v in sorted(by.items())]
+    scenes = [
+        {
+            "scene_id": s,
+            "family": v[0]["family"],
+            "layout": v[0]["layout"],
+            "episodes": len(v),
+            "passed": sum(x["passed"] for x in v),
+            "frames": sum(x["frames"] for x in v),
+            "thumb_episode": v[0]["episode_id"],
+        }
+        for s, v in sorted(by.items())
+    ]
     checks = [k[3:] for k in rows[0] if k.startswith("ok_")] if rows else []
-    return {"episodes": len(rows), "frames": sum(r["frames"] for r in rows),
-            "passed": sum(r["passed"] for r in rows),
-            "passed_frames": sum(r["frames"] for r in rows if r["passed"]),
-            "checks": {c: sum(r[f"ok_{c}"] for r in rows) for c in checks},
-            "splits": {s: sum(r["split"] == s for r in rows if r["passed"])
-                       for s in ("train", "val", "test")},
-            "scenes": scenes}
+    return {
+        "episodes": len(rows),
+        "frames": sum(r["frames"] for r in rows),
+        "passed": sum(r["passed"] for r in rows),
+        "passed_frames": sum(r["frames"] for r in rows if r["passed"]),
+        "checks": {c: sum(r[f"ok_{c}"] for r in rows) for c in checks},
+        "splits": {
+            s: sum(r["split"] == s for r in rows if r["passed"]) for s in ("train", "val", "test")
+        },
+        "scenes": scenes,
+    }
 
 
 @app.get("/api/episodes")
 def episodes(scene: str = "", status: str = "") -> list[dict[str, Any]]:
-    out = [r for r in index() if (not scene or r["scene_id"] == scene)
-           and (not status or (status == "passed") == r["passed"])]
-    return [{k: v for k, v in r.items() if k != "problems"} | {"problems": json.loads(r["problems"])}
-            for r in out]
+    out = [
+        r
+        for r in index()
+        if (not scene or r["scene_id"] == scene)
+        and (not status or (status == "passed") == r["passed"])
+    ]
+    return [
+        {k: v for k, v in r.items() if k != "problems"} | {"problems": json.loads(r["problems"])}
+        for r in out
+    ]
 
 
 @app.get("/api/episodes/{episode_id}")
@@ -73,19 +91,29 @@ def episode(episode_id: str) -> dict[str, Any]:
     ep = Episode(root_of(episode_id))
     row = next(r for r in index() if r["episode_id"] == episode_id)
     t = ep.table
+
     def series(name: str) -> list[Any]:
         return [[round(float(x), 4) for x in v] for v in t.column(name).to_pylist()]
+
     return {
-        "meta": {k: ep.meta[k] for k in ("episode_id", "scene", "randomization", "sim", "outcome",
-                                         "n_frames")},
+        "meta": {
+            k: ep.meta[k]
+            for k in ("episode_id", "scene", "randomization", "sim", "outcome", "n_frames")
+        },
         "joints": ep.meta["robot"]["joints"],
-        "cameras": {k: {kk: v[kk] for kk in ("width", "height")} for k, v in ep.meta["cameras"].items()},
+        "cameras": {
+            k: {kk: v[kk] for kk in ("width", "height")} for k, v in ep.meta["cameras"].items()
+        },
         "t": [round(float(x), 3) for x in t.column("t").to_pylist()],
-        "joint_pos": series("joint_pos"), "action": series("action"),
-        "ee": [p[:3] for p in series("ee_pose")], "target": [p[:3] for p in series("target_pose")],
+        "joint_pos": series("joint_pos"),
+        "action": series("action"),
+        "ee": [p[:3] for p in series("ee_pose")],
+        "target": [p[:3] for p in series("target_pose")],
         "phase": t.column("phase").to_pylist() if "phase" in t.column_names else [],
         "contacts": [len(c) for c in t.column("contacts").to_pylist()],
-        "passed": row["passed"], "problems": json.loads(row["problems"]), "split": row["split"],
+        "passed": row["passed"],
+        "problems": json.loads(row["problems"]),
+        "split": row["split"],
     }
 
 
@@ -101,7 +129,7 @@ def media(episode_id: str, cam: str, kind: str, k: int) -> Response:
     if kind == "depth":
         d = ep.depth(cam, k)
         valid = d > 0
-        lo, hi = (np.percentile(d[valid], [2, 98]) if valid.any() else (0.0, 1.0))
+        lo, hi = np.percentile(d[valid], [2, 98]) if valid.any() else (0.0, 1.0)
         x = np.clip((d - lo) / max(hi - lo, 1e-6), 0, 1)
         # Near is warm, far is cool, missing depth is black.
         rgb = np.stack([1 - x, 0.4 + 0.4 * (1 - abs(x - 0.5) * 2), x], -1) * 255

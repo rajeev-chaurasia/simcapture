@@ -6,6 +6,7 @@ flag the fault meant for it, which shows the checks can fail at all.
 
 from __future__ import annotations
 
+import itertools
 import json
 import shutil
 import sys
@@ -17,7 +18,7 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from simcapture.episode import Episode, name
+from simcapture.episode import KINDS, Episode, name
 
 Fault = Callable[[Path], None]
 
@@ -88,6 +89,15 @@ def shifted_actions(root: Path) -> None:
     save(root, r)
 
 
+def stale_images(root: Path) -> None:
+    """Each frame gets the images of the frame before it."""
+    for cam in json.loads((root / "meta.json").read_text())["cameras"]:
+        for kind in KINDS:
+            files = sorted((root / cam / kind).iterdir())
+            for older, newer in reversed(list(itertools.pairwise(files))):
+                shutil.copyfile(older, newer)
+
+
 def moved_camera(root: Path) -> None:
     meta = json.loads((root / "meta.json").read_text())
     cam = "front"
@@ -107,6 +117,7 @@ FAULTS: dict[str, tuple[Fault, str]] = {
     "dropped_object": (dropped_object, "task"),
     "arm_hits_table": (arm_hits_table, "collisions"),
     "shifted_actions": (shifted_actions, "alignment"),
+    "stale_images": (stale_images, "alignment"),
     "moved_camera": (moved_camera, "alignment"),
 }
 

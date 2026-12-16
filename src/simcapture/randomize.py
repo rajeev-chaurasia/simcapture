@@ -49,6 +49,9 @@ def obj(rng: np.random.Generator, kind: str, xy: list[float], r: dict[str, Any])
     if kind in ("cube", "cylinder", "capsule"):
         # Keep the grip width within the gripper's 8 cm opening.
         scale[0] = scale[1] = min(scale[0], 0.07 / base)
+    else:
+        # Scanned objects scale evenly, so they keep their shape.
+        scale = [scale[0]] * 3
     return {
         "kind": kind,
         "size_m": round(base, 4),
@@ -86,7 +89,7 @@ def sample(cfg: dict[str, Any], scene: dict[str, Any], seed: int) -> dict[str, A
             "temperature_k": round(float(rng.uniform(*r["light_temperature_k"])), 1),
             "key_azimuth_deg": round(float(rng.uniform(*r["key_light_azimuth_deg"])), 2),
             "key_elevation_deg": round(float(rng.uniform(*r["key_light_elevation_deg"])), 2),
-            "key_intensity": round(float(rng.uniform(*r["light_intensity"])) * 2, 1),
+            "key_intensity": round(float(rng.uniform(*r["key_light_intensity"])), 1),
         },
         "front_camera": {
             "position": [

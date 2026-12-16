@@ -5,9 +5,9 @@ families:
   cubes:      {target: [cube], distractors: [cube]}
   cylinders:  {target: [cylinder], distractors: [cylinder, cube]}
   mixed:      {target: [cube, cylinder, capsule], distractors: [cube, cylinder, capsule]}
-  household:  {target: [mustard_bottle, soup_can, sugar_box], distractors: [cracker_box, soup_can]}
+  clutter:    {target: [cube, cylinder, capsule], distractors: [mustard_bottle, soup_can, sugar_box]}
 layouts:
-  plate_left:   {place: [0.45, 0.30], pick_region: [[0.40, 0.60], [-0.25, 0.05]], distractors: 0}
+  plate_left:   {place: [0.45, 0.30], pick_region: [[0.40, 0.60], [-0.25, 0.05]], distractors: 1}
   plate_front:  {place: [0.65, 0.00], pick_region: [[0.35, 0.50], [-0.20, 0.20]], distractors: 2}
   mat_right:    {place: [0.45, -0.30], pick_region: [[0.40, 0.60], [-0.05, 0.25]], distractors: 3}
 scenes:
@@ -20,20 +20,21 @@ scenes:
   - {id: s07, family: mixed, layout: plate_left}
   - {id: s08, family: mixed, layout: plate_front}
   - {id: s09, family: mixed, layout: mat_right}
-  - {id: s10, family: household, layout: plate_left}
-  - {id: s11, family: household, layout: plate_front}
-  - {id: s12, family: household, layout: mat_right}
+  - {id: s10, family: clutter, layout: plate_left}
+  - {id: s11, family: clutter, layout: plate_front}
+  - {id: s12, family: clutter, layout: mat_right}
 capture:
   physics_hz: 60
   record_hz: 10
-  max_seconds: 12
-  episodes_per_scene: 30
+  max_seconds: 20
+  episodes_per_scene: 10
   dataset_seed: 2026
   cameras:
     front: {width: 640, height: 480, position: [1.35, 0.0, 0.85], look_at: [0.45, 0.0, 0.05], focal_mm: 24}
     wrist: {width: 320, height: 240, focal_mm: 18}
 randomization:
-  light_intensity: [600, 2600]
+  light_intensity: [250, 900]
+  key_light_intensity: [700, 2200]
   light_temperature_k: [3200, 7500]
   key_light_azimuth_deg: [-120, 120]
   key_light_elevation_deg: [25, 75]
