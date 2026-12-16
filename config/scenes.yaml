@@ -1,0 +1,48 @@
+# Twelve scene configurations: four object families, each in three layouts.
+# A layout fixes where objects start, where the target goes and how many
+# distractors share the table. Everything else is randomized per episode.
+families:
+  cubes:      {target: [cube], distractors: [cube]}
+  cylinders:  {target: [cylinder], distractors: [cylinder, cube]}
+  mixed:      {target: [cube, cylinder, capsule], distractors: [cube, cylinder, capsule]}
+  household:  {target: [mustard_bottle, soup_can, sugar_box], distractors: [cracker_box, soup_can]}
+layouts:
+  plate_left:   {place: [0.45, 0.30], pick_region: [[0.40, 0.60], [-0.25, 0.05]], distractors: 0}
+  plate_front:  {place: [0.65, 0.00], pick_region: [[0.35, 0.50], [-0.20, 0.20]], distractors: 2}
+  mat_right:    {place: [0.45, -0.30], pick_region: [[0.40, 0.60], [-0.05, 0.25]], distractors: 3}
+scenes:
+  - {id: s01, family: cubes, layout: plate_left}
+  - {id: s02, family: cubes, layout: plate_front}
+  - {id: s03, family: cubes, layout: mat_right}
+  - {id: s04, family: cylinders, layout: plate_left}
+  - {id: s05, family: cylinders, layout: plate_front}
+  - {id: s06, family: cylinders, layout: mat_right}
+  - {id: s07, family: mixed, layout: plate_left}
+  - {id: s08, family: mixed, layout: plate_front}
+  - {id: s09, family: mixed, layout: mat_right}
+  - {id: s10, family: household, layout: plate_left}
+  - {id: s11, family: household, layout: plate_front}
+  - {id: s12, family: household, layout: mat_right}
+capture:
+  physics_hz: 60
+  record_hz: 10
+  max_seconds: 12
+  episodes_per_scene: 30
+  dataset_seed: 2026
+  cameras:
+    front: {width: 640, height: 480, position: [1.35, 0.0, 0.85], look_at: [0.45, 0.0, 0.05], focal_mm: 24}
+    wrist: {width: 320, height: 240, focal_mm: 18}
+randomization:
+  light_intensity: [600, 2600]
+  light_temperature_k: [3200, 7500]
+  key_light_azimuth_deg: [-120, 120]
+  key_light_elevation_deg: [25, 75]
+  camera_position_jitter_m: 0.06
+  camera_look_jitter_m: 0.04
+  camera_focal_mm: [20, 30]
+  object_scale: [0.8, 1.25]
+  object_base_size_m: [0.04, 0.06]
+  object_yaw_deg: [-180, 180]
+  roughness: [0.15, 0.9]
+  metallic: [0.0, 0.6]
+  table_materials: [oak, walnut, steel, white_laminate, slate]
