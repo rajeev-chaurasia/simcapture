@@ -28,7 +28,7 @@ flowchart TB
 
     subgraph gpu["Isaac Sim on an L4 machine"]
         direction LR
-        scene["Scene build<br/>OpenUSD lights, table,<br/>objects, cameras"] --> script["Scripted demonstration<br/>RMPflow waypoints,<br/>obstacle-aware"]
+        scene["Scene build<br/>OpenUSD lights, table,<br/>objects, cameras"] --> script["Scripted demonstration<br/>RMPflow waypoints,<br/>mass-based grip"]
         script --> rec["Recorder<br/>RGB, depth, segmentation,<br/>state, action, contacts"]
     end
 
