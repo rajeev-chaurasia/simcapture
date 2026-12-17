@@ -46,6 +46,7 @@ from isaacsim.core.api.objects import (  # noqa: E402
     DynamicCuboid,
     DynamicCylinder,
     FixedCuboid,
+    VisualCuboid,
     VisualCylinder,
 )
 from isaacsim.core.prims import SingleRigidPrim  # noqa: E402
@@ -344,16 +345,18 @@ def rotation(quat: np.ndarray) -> np.ndarray:
     )
 
 
-def footprint(stage: Any, target: Any, scale: list[float]) -> tuple[np.ndarray, np.ndarray, float]:
-    """World box and narrow-side heading of the target where it came to
-    rest. Its local box is posed with the physics pose, since physics does not
-    write settled poses back to the USD transforms the bounding-box cache reads."""
+def footprint(stage: Any, obj: Any) -> tuple[np.ndarray, np.ndarray, float]:
+    """World box and narrow-side heading of an object where it came to rest.
+    Its local box is posed with the physics pose, since physics does not write
+    settled poses back to the USD transforms the bounding-box cache reads. The
+    local box leaves out the prim's own transform, so its scale is put back
+    from that transform (the sampled scale is already in a primitive's size)."""
+    prim = stage.GetPrimAtPath(obj.prim_path)
     cache = UsdGeom.BBoxCache(0, [UsdGeom.Tokens.default_])
-    box = cache.ComputeUntransformedBound(
-        stage.GetPrimAtPath(target.prim_path)
-    ).ComputeAlignedRange()
+    box = cache.ComputeUntransformedBound(prim).ComputeAlignedRange()
+    scale = np.array(Gf.Transform(UsdGeom.Xformable(prim).GetLocalTransformation()).GetScale())
     lo, hi = np.array(box.GetMin()) * scale, np.array(box.GetMax()) * scale
-    pos, quat = target.get_world_pose()
+    pos, quat = obj.get_world_pose()
     R = rotation(quat)
     corners = np.array(
         [[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
@@ -376,6 +379,10 @@ class Script:
     the failed grasp)."""
 
     SLOW, TIMEOUT_S = 0.1, 4.0
+    # Obstacles steer every move except going down to the target, gripping
+    # and lifting it: there, their pull on the arm's links kept the gripper
+    # from reaching the target.
+    AVOID_IN = ("approach", "carry", "lower", "release", "retreat")
     FINGER_STEP = 0.0012  # m per physics step, under the finger speed limit
     DWELL_STEPS = 30
     OPEN = 0.04
@@ -412,6 +419,9 @@ class Script:
         self.down = down
         self.yaw = yaw
         self.grip_n = grip_n
+        self.obstacles = 0
+        self.boxes: list[Any] = []
+        self.avoiding = True  # obstacles start enabled when added
         self.phase = 0
         self.ticks = 0
         self.goal = self.plan[0][1]
@@ -431,7 +441,20 @@ class Script:
             ],
             "yaw_deg": round(math.degrees(self.yaw), 2),
             "grip_force_n": round(self.grip_n, 2),
+            "obstacles": self.obstacles,
         }
+
+    def toggle_obstacles(self) -> None:
+        on = not self.done() and self.plan[self.phase][0] in self.AVOID_IN
+        if on == self.avoiding:
+            return  # Lula refuses to enable an enabled obstacle, or the reverse
+        self.avoiding = on
+        for box in self.boxes:
+            if on:
+                self.rmp.rmp_flow.enable_obstacle(box)
+            else:
+                self.rmp.rmp_flow.disable_obstacle(box)
+        self.rmp.rmp_flow.update_world()
 
     def done(self) -> bool:
         return self.phase >= len(self.plan)
@@ -465,8 +488,31 @@ class Script:
             arrived = near and float(np.abs(qd[:7]).max()) < self.SLOW
         if not self.done() and (arrived or self.ticks * self.dt > self.TIMEOUT_S):
             self.phase += 1
+            self.toggle_obstacles()
             self.ticks = 0
         return arm, self.finger
+
+
+OBSTACLE_MARGIN_M = 0.015
+
+
+def avoid(stage: Any, script: Script, distractors: list[Any]) -> None:
+    """Give RMPflow each distractor as a box padded by 1.5 cm, so the arm
+    steers around the clutter instead of moving straight through it. The boxes are
+    invisible: they exist only for the planner."""
+    for i, d in enumerate(distractors):
+        lo, hi, _ = footprint(stage, d)
+        box = VisualCuboid(
+            f"/World/Obstacles/Box{i}",
+            position=(lo + hi) / 2,
+            scale=hi - lo + 2 * OBSTACLE_MARGIN_M,
+            size=1.0,
+            visible=False,
+        )
+        script.rmp.rmp_flow.add_obstacle(box)
+        script.boxes.append(box)
+    script.obstacles = len(distractors)
+    script.toggle_obstacles()
 
 
 def make_script(
@@ -476,7 +522,7 @@ def make_script(
     (at least 2 cm up so the fingertips clear the table, at most 6 cm), or
     higher on a tall object so the palm, 4.2 cm above the fingertips, stays
     clear of its top; then set it down on the mat 1 cm above where it was picked."""
-    lo, hi, narrow_yaw = footprint(stage, target, params["target"]["scale"])
+    lo, hi, narrow_yaw = footprint(stage, target)
     height = float(hi[2] - lo[2])
     lift = max(min(height / 2, 0.06), height - 0.03, 0.02)
     centre = (lo + hi) / 2
@@ -577,6 +623,7 @@ def episode(cfg: dict[str, Any], scene: dict[str, Any], index: int, out: Path) -
     for _ in range(30):  # let objects settle before the first frame
         world.step(render=True)
     script = make_script(stage, franka, target, physics_dt, params)
+    avoid(stage, script, distractors)
     props = franka.dof_properties
     robot = {
         "joints": list(franka.dof_names),

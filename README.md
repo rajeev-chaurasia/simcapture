@@ -19,6 +19,59 @@ dataset, and a viewer shows the episodes with their checks.
 
 ## How it works
 
+```mermaid
+flowchart TB
+    subgraph setup["Configuration"]
+        direction LR
+        cfg["scenes.yaml<br/>12 scene configurations,<br/>randomization ranges"] --> seed["Seeded sampler<br/>one seed per episode"]
+    end
+
+    subgraph gpu["Isaac Sim on an L4 machine"]
+        direction LR
+        scene["Scene build<br/>OpenUSD lights, table,<br/>objects, cameras"] --> script["Scripted demonstration<br/>RMPflow waypoints,<br/>obstacle-aware"]
+        script --> rec["Recorder<br/>RGB, depth, segmentation,<br/>state, action, contacts"]
+    end
+
+    subgraph data["Episode folders"]
+        direction LR
+        ep[("meta.json<br/>steps.parquet<br/>images")]
+    end
+
+    subgraph qa["Checks and packaging"]
+        direction LR
+        checks["Seven checks<br/>per episode"] --> pkg["Package<br/>episodes, boxes, splits"]
+        faults["Fault injection<br/>10 known faults"] --> checks
+    end
+
+    subgraph out["Results"]
+        direction LR
+        viewer["Viewer<br/>FastAPI and React"]
+        evidence[("evidence/<br/>summaries, checksums")]
+    end
+
+    seed --> scene
+    rec --> ep
+    ep --> checks
+    pkg --> viewer
+    pkg --> evidence
+
+    classDef cfgc fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef simc fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef datc fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef qac fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef outc fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    class cfg,seed cfgc
+    class scene,script,rec simc
+    class ep datc
+    class checks,pkg,faults qac
+    class viewer,evidence outc
+    style setup fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a
+    style gpu fill:#f0fdf4,stroke:#86efac,color:#14532d
+    style data fill:#fffbeb,stroke:#fcd34d,color:#78350f
+    style qa fill:#fef2f2,stroke:#fca5a5,color:#7f1d1d
+    style out fill:#f5f3ff,stroke:#c4b5fd,color:#4c1d95
+```
+
 - **Scenes.** `config/scenes.yaml` defines 12 scene configurations: four object
   families (cubes, cylinders, mixed primitives, and primitives among scanned
   household objects from the YCB set) times three layouts, each with its own
