@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lists every billable resource the corpus run could have left in the project
+# Lists every billable resource the capture run could have left in the project
 # and exits 1 if any remain. Run after terraform destroy; its output is the
 # record that the project was left clean. Only simcapture resources are checked,
 # since the project also runs other services.

@@ -7,8 +7,8 @@ so they run the same on the GPU machine, on a laptop and in CI.
 - trajectory: joints within limits, finite, and without velocity spikes
 - task: the target was lifted and ended in the place zone
 - collisions: the arm never touched the table or a distractor
-- alignment: the joints move the way the action at step t points; the end
-  effector, projected into each camera, lands on the robot in the
+- actions: the joints move the way the action at step t points
+- alignment: the end effector, projected into each camera, lands on the robot in the
   segmentation at its depth or behind a nearer part of the robot; and the
   images were taken at the same instant as the state (see image_sync)
 """
@@ -129,7 +129,7 @@ def collisions(ep: Episode) -> list[str]:
     return out
 
 
-def alignment(ep: Episode) -> list[str]:
+def actions(ep: Episode) -> list[str]:
     out = []
     q, a = ep.col("joint_pos"), ep.col("action")
     arm = slice(0, 7)
@@ -148,6 +148,11 @@ def alignment(ep: Episode) -> list[str]:
                 f"joint states do not move the way the actions point (mean cosine"
                 f" {float(np.mean(cos[moving])):.2f})"
             )
+    return out
+
+
+def alignment(ep: Episode) -> list[str]:
+    out = []
     ee = ep.col("ee_pose")[:, :3]
     robot_ids = set(ep.meta["segmentation"]["robot_ids"])
     for cam, info in ep.meta["cameras"].items():
@@ -242,8 +247,11 @@ CHECKS = {
     "trajectory": trajectory,
     "task": task,
     "collisions": collisions,
+    "actions": actions,
     "alignment": alignment,
 }
+# The checks that read only the step table and meta.json, not the images.
+STEP_CHECKS = ("timing", "trajectory", "task", "collisions", "actions")
 
 
 def run(ep: Episode) -> dict[str, list[str]]:

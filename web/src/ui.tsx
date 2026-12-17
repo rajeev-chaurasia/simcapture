@@ -6,11 +6,12 @@ export const CHECKS: Record<string, string> = {
   trajectory: "Joints within limits",
   task: "Object placed",
   collisions: "No collisions",
-  alignment: "Actions and views aligned",
+  actions: "Joints follow actions",
+  alignment: "Cameras match the robot",
 };
 
 export const LAYOUTS: Record<string, string> = {
-  plate_left: "Place left",
+  plate_left: "Place left, 1 distractor",
   plate_front: "Place front, 2 distractors",
   mat_right: "Place right, 3 distractors",
 };

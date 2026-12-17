@@ -17,6 +17,7 @@ stopped run carries on where it was.
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
 import math
 import sys
@@ -592,7 +593,8 @@ def episode(cfg: dict[str, Any], scene: dict[str, Any], index: int, out: Path) -
         "randomization": params,
         "script": script.describe(),
         "sim": {
-            "isaac_sim": app.app.get_build_version(),
+            "isaac_sim": importlib.metadata.version("isaacsim"),
+            "kit": app.app.get_build_version(),
             "physics_hz": cap["physics_hz"],
             "record_hz": cap["record_hz"],
             "renderer": "RaytracedLighting",

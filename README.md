@@ -1,4 +1,120 @@
 # SimCapture
 
+Records pick-and-place demonstrations of a Franka arm in NVIDIA Isaac Sim and
+packages them as a dataset for robot learning. Every frame holds synchronized
+RGB, depth and instance segmentation from a fixed camera and a wrist camera,
+together with the joint states, the commanded action, the end-effector and
+object poses, and the contacts. Each episode is checked before it enters the
+dataset, and a viewer shows the episodes with their checks.
+
+![The dataset](docs/screenshots/dataset.png)
+
+| An episode, front camera | The same frame from the wrist |
+|---|---|
+| ![Episode](docs/screenshots/episode.png) | ![Wrist](docs/screenshots/wrist.png) |
+
+| Depth and segmentation | Episodes by scene and check |
+|---|---|
+| ![Annotations](docs/screenshots/annotations.png) | ![Episodes](docs/screenshots/episodes.png) |
+
+## How it works
+
+- **Scenes.** `config/scenes.yaml` defines 12 scene configurations: four object
+  families (cubes, cylinders, mixed primitives, and primitives among scanned
+  household objects from the YCB set) times three layouts, each with its own
+  pick region, place mat position and number of distractors.
+- **Randomization.** Every episode's parameters come from a seed derived from
+  the dataset seed, the scene and the episode index, so any episode can be
+  rebuilt exactly: dome and key light intensity, direction and colour
+  temperature; front camera position, aim and focal length; object kind, size,
+  scale, yaw, colour, roughness and metallic; table material; and distractor
+  placement. The parameters are stored in each episode's `meta.json`.
+- **Demonstrations.** A scripted sequence drives the arm through approach,
+  descend, grip, lift, carry, lower, release and retreat. RMPflow moves the
+  gripper toward each waypoint, and the script moves on only once the gripper
+  is there and the arm has slowed down. The grasp yaw closes the fingers across
+  the object's narrow side, and the grip force is set from the object's mass.
+- **Recording.** Physics runs at 60 Hz and frames are recorded at 10 Hz.
+  Isaac Sim's renderer draws the scene as it stood at the previous render, so
+  each frame's images are paired with the state recorded one step earlier; a
+  check confirms the pairing on every episode. An episode is a folder with
+  `meta.json` (parameters, camera intrinsics and extrinsics, robot limits,
+  segmentation labels), `steps.parquet` (one row per frame) and the images.
+  Runs resume where they stopped.
+- **Checks.** Every episode is validated before packaging:
+  - *Files*: every frame has all six images.
+  - *Timing*: frames are evenly spaced and every sensor stamp matches.
+  - *Trajectory*: joints stay finite, within their limits and under their speed limits.
+  - *Task*: the target was lifted and ended on the mat.
+  - *Collisions*: the arm never hit the table or a distractor.
+  - *Actions*: the joints move the way the recorded actions point; actions
+    taken from earlier steps point the other way.
+  - *Alignment*: the end effector projected into each camera lands on the
+    robot in the segmentation at the right depth, and the end-effector link's
+    pixels, back-projected with depth into the link's own frame, stay put as
+    the arm moves. Pairing images with the wrong step makes them swing.
+- **Fault injection.** Ten known faults are written into copies of real
+  episodes, such as a dropped image, a late stamp, a joint over its limit,
+  actions shifted by three steps, images one frame stale, or a moved camera.
+  The check meant for each must flag it.
+- **Packaging.** `simcapture.package` validates all episodes in parallel and
+  writes `episodes.parquet` (scene, seed, frames, every check's verdict, and a
+  train, validation or test split by seed), `boxes.parquet` (2D boxes for each
+  object in each frame from the segmentation) and `dataset.json`.
+- **Viewer.** A FastAPI service and a React, TypeScript and Tailwind app in
+  `web/` show the dataset, every episode with a frame scrubber over both
+  cameras and their depth and segmentation, joint and object-height plots,
+  its checks, and its randomized parameters.
+- **Compute.** Episodes were recorded on one on-demand NVIDIA L4 machine on
+  Google Cloud, created with Terraform from `deploy/terraform` and deleted
+  afterwards; `evidence/cloud` holds the check that nothing was left behind.
+
+## Results
+
+Each published number is recomputed from the committed raw files. The step
+tables and metadata of every episode are in `evidence/capture`; the images
+(about 7 MB an episode) are not, and one complete episode is in `data/sample`.
+
 <!-- results:start -->
 <!-- results:end -->
+
+## Running it
+
+Isaac Sim 5.1 needs an NVIDIA RTX GPU, and using it requires accepting
+NVIDIA's Omniverse license. The checks, the packaging and the viewer run
+anywhere with Python 3.11, uv and Node 22.
+
+```bash
+uv sync --all-groups
+uv run pytest
+uv run python -m script.validate_evidence check evidence/*/
+```
+
+Recording, on the GPU machine after `deploy/vm_setup.sh`:
+
+```bash
+OMNI_KIT_ACCEPT_EULA=YES ~/isaac/bin/python -m simcapture.sim.capture var/run --scenes s01,s02 --episodes 10
+```
+
+Packaging, fault injection and the viewer:
+
+```bash
+uv run python -m simcapture.package var/run var/dataset
+uv run python -m simcapture.faults var/run var/faulty var/faults.jsonl
+SIMCAPTURE_DATA=var/run SIMCAPTURE_INDEX=var/dataset uv run uvicorn simcapture.api:app --port 8000
+cd web && npm install && npm run dev
+```
+
+The GPU machine: `terraform -chdir=deploy/terraform apply`, then
+`deploy/vm_setup.sh` on it, `terraform destroy` afterwards, and
+`script/gcp_leftovers.sh` to confirm nothing was left.
+
+| Path | What it holds |
+|---|---|
+| `src/simcapture` | Randomization, the episode format, checks, fault injection, packaging, reproducibility comparison and the API |
+| `src/simcapture/sim` | The Isaac Sim recording script |
+| `config/` | Scene configurations and randomization ranges |
+| `deploy/` | Terraform for the GPU machine and its setup script |
+| `web/` | The dataset viewer |
+| `data/sample` | One complete recorded episode |
+| `evidence/` | Raw results, summaries and checksums for every run |

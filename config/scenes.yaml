@@ -30,7 +30,7 @@ capture:
   episodes_per_scene: 10
   dataset_seed: 2026
   cameras:
-    front: {width: 640, height: 480, position: [1.35, 0.0, 0.85], look_at: [0.45, 0.0, 0.05], focal_mm: 24}
+    front: {width: 640, height: 480, position: [1.45, 0.0, 0.75], look_at: [0.4, 0.0, 0.18], focal_mm: 18}
     wrist: {width: 320, height: 240, focal_mm: 18}
 randomization:
   light_intensity: [250, 900]
@@ -40,7 +40,7 @@ randomization:
   key_light_elevation_deg: [25, 75]
   camera_position_jitter_m: 0.06
   camera_look_jitter_m: 0.04
-  camera_focal_mm: [20, 30]
+  camera_focal_mm: [16, 21]
   object_scale: [0.8, 1.25]
   object_base_size_m: [0.04, 0.06]
   object_yaw_deg: [-180, 180]
