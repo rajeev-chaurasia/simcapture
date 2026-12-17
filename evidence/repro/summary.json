@@ -1,0 +1,11 @@
+{
+  "phase": "repro",
+  "repro": {
+    "episodes": 12,
+    "max_final_target_diff_m": 0.0,
+    "max_joint_diff_rad": 0.0,
+    "max_mean_pixel_diff": 1.334,
+    "same_frame_count": 12,
+    "same_parameters": 12
+  }
+}

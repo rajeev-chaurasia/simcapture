@@ -9,13 +9,13 @@ dataset, and a viewer shows the episodes with their checks.
 
 ![The dataset](docs/screenshots/dataset.png)
 
-| An episode, front camera | The same frame from the wrist |
+| An episode with both cameras, its checks and its parameters | Every episode and its verdict |
 |---|---|
-| ![Episode](docs/screenshots/episode.png) | ![Wrist](docs/screenshots/wrist.png) |
+| ![Episode](docs/screenshots/episode.png) | ![Episodes](docs/screenshots/episodes.png) |
 
-| Depth and segmentation | Episodes by scene and check |
+| Depth | Instance segmentation |
 |---|---|
-| ![Annotations](docs/screenshots/annotations.png) | ![Episodes](docs/screenshots/episodes.png) |
+| ![Depth](docs/screenshots/depth.png) | ![Segmentation](docs/screenshots/segmentation.png) |
 
 ## How it works
 
@@ -76,6 +76,48 @@ tables and metadata of every episode are in `evidence/capture`; the images
 (about 7 MB an episode) are not, and one complete episode is in `data/sample`.
 
 <!-- results:start -->
+| Dataset | Result |
+|---|---|
+| Recorded | **120 episodes**, 19,594 frames across 12 scene configurations, in 0.82 GPU hours on an NVIDIA L4 (24.5 s an episode) |
+| Passed every check | **111 episodes, 18,062 frames**, from 12 of 12 scenes |
+| Splits (by seed) | train 87 episodes / 14,141 frames, val 13 episodes / 2,062 frames, test 11 episodes / 1,859 frames |
+| Annotations | RGB, depth and instance segmentation from 2 cameras per frame; 77,865 2D object boxes; joint states, actions, end-effector and object poses, contacts |
+| Randomization | 120 distinct seeds; 5 table materials; dome light intensity 262 to 899; targets capsule 20, cube 47, cylinder 53 |
+
+| Check | Episodes failing |
+|---|---|
+| Files | 0 |
+| Timing | 0 |
+| Trajectory | 4 |
+| Task | 4 |
+| Collisions | 7 |
+| Actions | 0 |
+| Alignment | 0 |
+
+| Fault injected into each of the 111 episodes that passed | Check meant to catch it | Caught |
+|---|---|---|
+| `arm_hits_table` | Collisions | 111/111 |
+| `drop_image` | Files | 111/111 |
+| `dropped_object` | Task | 111/111 |
+| `joint_limit` | Trajectory | 111/111 |
+| `late_stamp` | Timing | 111/111 |
+| `moved_camera` | Alignment | 111/111 |
+| `shifted_actions` | Actions | 111/111 |
+| `skipped_frame` | Timing | 111/111 |
+| `stale_images` | Alignment | 111/111 |
+| `velocity_spike` | Trajectory | 111/111 |
+
+| Reproducibility | Result |
+|---|---|
+| Episodes recorded again from the same seeds | 12 |
+| Identical randomized parameters | 12/12 |
+| Identical frame count | 12/12 |
+| Largest joint difference | 0 rad |
+| Largest final target position difference | 0 mm |
+| Largest mean pixel difference (front camera) | 1.33 of 255 |
+| Cloud resources left after teardown | 0 of 5 checks |
+
+Rendered by `uv run python -m script.readme_numbers` from `evidence/*/summary.json`; CI fails if these tables and the evidence disagree.
 <!-- results:end -->
 
 ## Running it

@@ -1,0 +1,384 @@
+{
+ "cameras": {
+  "front": {
+   "K": [
+    [
+     635.93798828125,
+     0.0,
+     320.0
+    ],
+    [
+     0.0,
+     635.93798828125,
+     240.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "cam_from_world": [
+    [
+     0.04372500156603998,
+     0.9990436047731099,
+     9.969913339347158e-09,
+     -0.037043334478854606
+    ],
+    [
+     0.5130601521018572,
+     -0.022455023276435115,
+     -0.8580588862396765,
+     -0.07057734879927177
+    ],
+    [
+     -0.8572382425926115,
+     0.03751863125974958,
+     -0.5135513097492073,
+     1.6451317213571566
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 480,
+   "width": 640
+  },
+  "wrist": {
+   "K": [
+    [
+     274.8747253417969,
+     0.0,
+     160.0
+    ],
+    [
+     0.0,
+     274.874755859375,
+     120.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 240,
+   "mounted_on": "panda_hand",
+   "offset_in_hand_m": [
+    0.07,
+    0.0,
+    0.02
+   ],
+   "width": 320
+  }
+ },
+ "episode_id": "s09-006",
+ "n_frames": 186,
+ "outcome": {
+  "frames": 186,
+  "phases": [
+   "approach",
+   "descend",
+   "close",
+   "lift",
+   "carry",
+   "lower",
+   "release",
+   "retreat"
+  ],
+  "script_done": true,
+  "wall_s": 22.13
+ },
+ "randomization": {
+  "distractors": [
+   {
+    "color": [
+     0.1311,
+     0.4857,
+     0.1165
+    ],
+    "kind": "capsule",
+    "metallic": 0.118,
+    "roughness": 0.868,
+    "scale": [
+     1.1744,
+     1.1744,
+     0.9431
+    ],
+    "size_m": 0.0534,
+    "xy": [
+     0.376,
+     0.0117
+    ],
+    "yaw_deg": 167.93
+   },
+   {
+    "color": [
+     0.3045,
+     0.881,
+     0.7911
+    ],
+    "kind": "cylinder",
+    "metallic": 0.56,
+    "roughness": 0.376,
+    "scale": [
+     1.0873,
+     1.0873,
+     0.8449
+    ],
+    "size_m": 0.0516,
+    "xy": [
+     0.6468,
+     -0.2291
+    ],
+    "yaw_deg": 22.99
+   },
+   {
+    "color": [
+     0.3962,
+     0.4457,
+     0.054
+    ],
+    "kind": "cylinder",
+    "metallic": 0.283,
+    "roughness": 0.693,
+    "scale": [
+     1.0231,
+     1.0231,
+     0.9732
+    ],
+    "size_m": 0.0423,
+    "xy": [
+     0.6075,
+     -0.0978
+    ],
+    "yaw_deg": 148.43
+   }
+  ],
+  "front_camera": {
+   "focal_mm": 20.822,
+   "look_at": [
+    0.4085,
+    0.0192,
+    0.1615
+   ],
+   "position": [
+    1.4481,
+    -0.0263,
+    0.7843
+   ]
+  },
+  "lighting": {
+   "dome_intensity": 704.5,
+   "key_azimuth_deg": 25.47,
+   "key_elevation_deg": 69.3,
+   "key_intensity": 1986.9,
+   "temperature_k": 5111.0
+  },
+  "place_xy": [
+   0.45,
+   -0.3
+  ],
+  "seed": 62986240371703,
+  "table_material": "oak",
+  "target": {
+   "color": [
+    0.5197,
+    0.0824,
+    0.6226
+   ],
+   "kind": "cylinder",
+   "metallic": 0.452,
+   "roughness": 0.331,
+   "scale": [
+    0.8211,
+    0.8211,
+    1.0773
+   ],
+   "size_m": 0.0462,
+   "xy": [
+    0.5517,
+    0.1883
+   ],
+   "yaw_deg": 90.09
+  }
+ },
+ "robot": {
+  "ee_link": "panda_rightfinger",
+  "joints": [
+   "panda_joint1",
+   "panda_joint2",
+   "panda_joint3",
+   "panda_joint4",
+   "panda_joint5",
+   "panda_joint6",
+   "panda_joint7",
+   "panda_finger_joint1",
+   "panda_finger_joint2"
+  ],
+  "lower": [
+   -2.8973000049591064,
+   -1.7627999782562256,
+   -2.8973000049591064,
+   -3.0717999935150146,
+   -2.8973000049591064,
+   -0.017500000074505806,
+   -2.8973000049591064,
+   0.0,
+   0.0
+  ],
+  "max_velocity": [
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.6100003719329834,
+   2.6100003719329834,
+   2.6100003719329834,
+   0.20000000298023224,
+   10.0
+  ],
+  "upper": [
+   2.8973000049591064,
+   1.7627999782562256,
+   2.8973000049591064,
+   -0.0697999969124794,
+   2.8973000049591064,
+   3.752500057220459,
+   2.8973000049591064,
+   0.03999999910593033,
+   0.03999999910593033
+  ],
+  "usd": "Isaac/Robots/Franka/franka.usd"
+ },
+ "scene": {
+  "family": "mixed",
+  "id": "s09",
+  "layout": "mat_right",
+  "table_top_z": 0.0
+ },
+ "script": {
+  "grip_force_n": 1.96,
+  "waypoints": [
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.5517,
+     0.1883,
+     0.1749
+    ],
+    "name": "approach",
+    "reach_m": 0.005
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.5517,
+     0.1883,
+     0.0249
+    ],
+    "name": "descend",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.0,
+    "goal": null,
+    "name": "close",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.5517,
+     0.1883,
+     0.25
+    ],
+    "name": "lift",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.45,
+     -0.3,
+     0.25
+    ],
+    "name": "carry",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.45,
+     -0.3,
+     0.0368
+    ],
+    "name": "lower",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.04,
+    "goal": null,
+    "name": "release",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.45,
+     -0.3,
+     0.1868
+    ],
+    "name": "retreat",
+    "reach_m": 0.02
+   }
+  ],
+  "yaw_deg": 0.09
+ },
+ "segmentation": {
+  "labels": {
+   "1": "robot/panda_link6",
+   "10": "robot/panda_link5",
+   "11": "robot/panda_hand",
+   "12": "distractor2",
+   "13": "robot/panda_rightfinger",
+   "14": "robot/panda_link0",
+   "15": "robot/panda_link3",
+   "17": "distractor0",
+   "2": "robot/panda_link7",
+   "21": "INVALID",
+   "3": "target",
+   "36": "/World/PlaceMat",
+   "37": "/World/defaultGroundPlane/Environment/Geometry",
+   "4": "robot/panda_leftfinger",
+   "5": "distractor1",
+   "6": "robot/panda_link2",
+   "7": "robot/panda_link1",
+   "8": "table",
+   "9": "robot/panda_link4"
+  },
+  "robot_ids": [
+   1,
+   2,
+   4,
+   6,
+   7,
+   9,
+   10,
+   11,
+   13,
+   14,
+   15
+  ]
+ },
+ "sim": {
+  "isaac_sim": "5.1.0.0",
+  "kit": "107.3.3+production.229672.69cbf6ad.gl",
+  "physics_hz": 60,
+  "record_hz": 10,
+  "renderer": "RaytracedLighting"
+ }
+}

@@ -123,7 +123,11 @@ def validation(d: Path) -> dict[str, Any]:
 
 
 def faults(d: Path) -> dict[str, Any]:
-    rows = lines(d / "matrix.jsonl")
+    # Only faults written into episodes that passed every check count: in an
+    # episode that already fails a check, that check proves nothing.
+    table = pq.read_table(E / "validation" / "episodes.parquet").to_pylist()
+    clean = {x["episode_id"] for x in table if x["passed"]}
+    rows = [x for x in lines(d / "matrix.jsonl") if x["episode_id"] in clean]
     by: dict[str, dict[str, int]] = {}
     for x in rows:
         f = by.setdefault(x["fault"], {"injected": 0, "caught": 0})

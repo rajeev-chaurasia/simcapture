@@ -1,0 +1,46 @@
+{
+  "capture": {
+    "distractor_kinds": {
+      "capsule": 20,
+      "cube": 115,
+      "cylinder": 45,
+      "mustard_bottle": 19,
+      "soup_can": 15,
+      "sugar_box": 26
+    },
+    "dome_intensity_range": [
+      262.2,
+      899.2
+    ],
+    "episodes": 120,
+    "episodes_per_scene": {
+      "s01": 10,
+      "s02": 10,
+      "s03": 10,
+      "s04": 10,
+      "s05": 10,
+      "s06": 10,
+      "s07": 10,
+      "s08": 10,
+      "s09": 10,
+      "s10": 10,
+      "s11": 10,
+      "s12": 10
+    },
+    "frames": 19594,
+    "gpu": "NVIDIA L4",
+    "isaac_sim": "5.1.0.0",
+    "machine": "g2-standard-8 (8 vCPUs, on-demand)",
+    "scenes": 12,
+    "seconds_per_episode": 24.5,
+    "table_materials": 5,
+    "target_kinds": {
+      "capsule": 20,
+      "cube": 47,
+      "cylinder": 53
+    },
+    "unique_seeds": 120,
+    "wall_hours": 0.82
+  },
+  "phase": "capture"
+}

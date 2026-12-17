@@ -1,0 +1,33 @@
+{
+  "phase": "validation",
+  "validation": {
+    "boxes": 77865,
+    "episodes": 120,
+    "failed_by_check": {
+      "actions": 0,
+      "alignment": 0,
+      "collisions": 7,
+      "files": 0,
+      "task": 4,
+      "timing": 0,
+      "trajectory": 4
+    },
+    "frames_passed": 18062,
+    "passed": 111,
+    "scenes_with_passes": 12,
+    "splits": {
+      "test": {
+        "episodes": 11,
+        "frames": 1859
+      },
+      "train": {
+        "episodes": 87,
+        "frames": 14141
+      },
+      "val": {
+        "episodes": 13,
+        "frames": 2062
+      }
+    }
+  }
+}

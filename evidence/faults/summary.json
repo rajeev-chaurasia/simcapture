@@ -1,0 +1,61 @@
+{
+  "faults": {
+    "by_fault": {
+      "arm_hits_table": {
+        "caught": 111,
+        "check": "collisions",
+        "injected": 111
+      },
+      "drop_image": {
+        "caught": 111,
+        "check": "files",
+        "injected": 111
+      },
+      "dropped_object": {
+        "caught": 111,
+        "check": "task",
+        "injected": 111
+      },
+      "joint_limit": {
+        "caught": 111,
+        "check": "trajectory",
+        "injected": 111
+      },
+      "late_stamp": {
+        "caught": 111,
+        "check": "timing",
+        "injected": 111
+      },
+      "moved_camera": {
+        "caught": 111,
+        "check": "alignment",
+        "injected": 111
+      },
+      "shifted_actions": {
+        "caught": 111,
+        "check": "actions",
+        "injected": 111
+      },
+      "skipped_frame": {
+        "caught": 111,
+        "check": "timing",
+        "injected": 111
+      },
+      "stale_images": {
+        "caught": 111,
+        "check": "alignment",
+        "injected": 111
+      },
+      "velocity_spike": {
+        "caught": 111,
+        "check": "trajectory",
+        "injected": 111
+      }
+    },
+    "caught": 1110,
+    "episodes": 111,
+    "faults": 10,
+    "injected": 1110
+  },
+  "phase": "faults"
+}

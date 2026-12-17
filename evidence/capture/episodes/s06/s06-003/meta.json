@@ -1,0 +1,384 @@
+{
+ "cameras": {
+  "front": {
+   "K": [
+    [
+     530.2028198242188,
+     0.0,
+     320.0
+    ],
+    [
+     0.0,
+     530.202880859375,
+     240.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "cam_from_world": [
+    [
+     0.0585218384297419,
+     0.9982861285357036,
+     1.3478359595087142e-08,
+     -0.05784135829248265
+    ],
+    [
+     0.47564334929230717,
+     -0.02788329977916537,
+     -0.8791961816724534,
+     -0.024941201553189553
+    ],
+    [
+     -0.8776893520493454,
+     0.05145218330277346,
+     -0.4764599396933371,
+     1.6509849797997864
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 480,
+   "width": 640
+  },
+  "wrist": {
+   "K": [
+    [
+     274.8747253417969,
+     0.0,
+     160.0
+    ],
+    [
+     0.0,
+     274.874755859375,
+     120.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 240,
+   "mounted_on": "panda_hand",
+   "offset_in_hand_m": [
+    0.07,
+    0.0,
+    0.02
+   ],
+   "width": 320
+  }
+ },
+ "episode_id": "s06-003",
+ "n_frames": 170,
+ "outcome": {
+  "frames": 170,
+  "phases": [
+   "approach",
+   "descend",
+   "close",
+   "lift",
+   "carry",
+   "lower",
+   "release",
+   "retreat"
+  ],
+  "script_done": true,
+  "wall_s": 19.47
+ },
+ "randomization": {
+  "distractors": [
+   {
+    "color": [
+     0.4207,
+     0.6795,
+     0.3795
+    ],
+    "kind": "cube",
+    "metallic": 0.145,
+    "roughness": 0.151,
+    "scale": [
+     0.8719,
+     0.8719,
+     1.0951
+    ],
+    "size_m": 0.0591,
+    "xy": [
+     0.6433,
+     -0.2628
+    ],
+    "yaw_deg": -105.51
+   },
+   {
+    "color": [
+     0.3068,
+     0.7111,
+     0.1317
+    ],
+    "kind": "cylinder",
+    "metallic": 0.397,
+    "roughness": 0.288,
+    "scale": [
+     1.1038,
+     1.1038,
+     1.0443
+    ],
+    "size_m": 0.0572,
+    "xy": [
+     0.5353,
+     -0.0537
+    ],
+    "yaw_deg": -6.73
+   },
+   {
+    "color": [
+     0.1648,
+     0.508,
+     0.0957
+    ],
+    "kind": "cube",
+    "metallic": 0.295,
+    "roughness": 0.184,
+    "scale": [
+     0.8415,
+     0.8415,
+     1.1489
+    ],
+    "size_m": 0.0469,
+    "xy": [
+     0.4775,
+     0.2624
+    ],
+    "yaw_deg": 79.42
+   }
+  ],
+  "front_camera": {
+   "focal_mm": 17.36,
+   "look_at": [
+    0.3828,
+    0.0355,
+    0.1776
+   ],
+   "position": [
+    1.4643,
+    -0.0279,
+    0.7647
+   ]
+  },
+  "lighting": {
+   "dome_intensity": 548.9,
+   "key_azimuth_deg": -72.23,
+   "key_elevation_deg": 33.59,
+   "key_intensity": 1890.2,
+   "temperature_k": 5615.9
+  },
+  "place_xy": [
+   0.45,
+   -0.3
+  ],
+  "seed": 224939554294714,
+  "table_material": "oak",
+  "target": {
+   "color": [
+    0.6302,
+    0.1995,
+    0.3626
+   ],
+   "kind": "cylinder",
+   "metallic": 0.533,
+   "roughness": 0.306,
+   "scale": [
+    1.2015,
+    1.2015,
+    1.0651
+   ],
+   "size_m": 0.0545,
+   "xy": [
+    0.5597,
+    0.0951
+   ],
+   "yaw_deg": -162.81
+  }
+ },
+ "robot": {
+  "ee_link": "panda_rightfinger",
+  "joints": [
+   "panda_joint1",
+   "panda_joint2",
+   "panda_joint3",
+   "panda_joint4",
+   "panda_joint5",
+   "panda_joint6",
+   "panda_joint7",
+   "panda_finger_joint1",
+   "panda_finger_joint2"
+  ],
+  "lower": [
+   -2.8973000049591064,
+   -1.7627999782562256,
+   -2.8973000049591064,
+   -3.0717999935150146,
+   -2.8973000049591064,
+   -0.017500000074505806,
+   -2.8973000049591064,
+   0.0,
+   0.0
+  ],
+  "max_velocity": [
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.6100003719329834,
+   2.6100003719329834,
+   2.6100003719329834,
+   0.20000000298023224,
+   10.0
+  ],
+  "upper": [
+   2.8973000049591064,
+   1.7627999782562256,
+   2.8973000049591064,
+   -0.0697999969124794,
+   2.8973000049591064,
+   3.752500057220459,
+   2.8973000049591064,
+   0.03999999910593033,
+   0.03999999910593033
+  ],
+  "usd": "Isaac/Robots/Franka/franka.usd"
+ },
+ "scene": {
+  "family": "cylinders",
+  "id": "s06",
+  "layout": "mat_right",
+  "table_top_z": 0.0
+ },
+ "script": {
+  "grip_force_n": 1.96,
+  "waypoints": [
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.5597,
+     0.0951,
+     0.1799
+    ],
+    "name": "approach",
+    "reach_m": 0.005
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.5597,
+     0.0951,
+     0.0299
+    ],
+    "name": "descend",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.0,
+    "goal": null,
+    "name": "close",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.5597,
+     0.0951,
+     0.25
+    ],
+    "name": "lift",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.45,
+     -0.3,
+     0.25
+    ],
+    "name": "carry",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.45,
+     -0.3,
+     0.0418
+    ],
+    "name": "lower",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.04,
+    "goal": null,
+    "name": "release",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.45,
+     -0.3,
+     0.1918
+    ],
+    "name": "retreat",
+    "reach_m": 0.02
+   }
+  ],
+  "yaw_deg": 107.19
+ },
+ "segmentation": {
+  "labels": {
+   "16": "robot/panda_link0",
+   "19": "distractor1",
+   "20": "robot/panda_hand",
+   "21": "target",
+   "22": "/World/PlaceMat",
+   "23": "robot/panda_link5",
+   "24": "robot/panda_leftfinger",
+   "25": "distractor0",
+   "26": "robot/panda_link2",
+   "27": "distractor2",
+   "28": "robot/panda_link3",
+   "29": "robot/panda_rightfinger",
+   "30": "robot/panda_link4",
+   "31": "robot/panda_link6",
+   "32": "/World/defaultGroundPlane/Environment/Geometry",
+   "33": "table",
+   "34": "robot/panda_link1",
+   "35": "robot/panda_link7",
+   "9": "INVALID"
+  },
+  "robot_ids": [
+   16,
+   20,
+   23,
+   24,
+   26,
+   28,
+   29,
+   30,
+   31,
+   34,
+   35
+  ]
+ },
+ "sim": {
+  "isaac_sim": "5.1.0.0",
+  "kit": "107.3.3+production.229672.69cbf6ad.gl",
+  "physics_hz": 60,
+  "record_hz": 10,
+  "renderer": "RaytracedLighting"
+ }
+}

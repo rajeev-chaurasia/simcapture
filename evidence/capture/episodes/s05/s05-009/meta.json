@@ -1,0 +1,362 @@
+{
+ "cameras": {
+  "front": {
+   "K": [
+    [
+     495.904541015625,
+     0.0,
+     320.0
+    ],
+    [
+     0.0,
+     495.9045715332031,
+     240.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "cam_from_world": [
+    [
+     -0.09191991728118731,
+     0.9957664027305897,
+     2.319958319896287e-08,
+     0.07416750591682389
+    ],
+    [
+     0.5095605817925983,
+     0.04703792609548385,
+     -0.8591480937485831,
+     -0.0873843451952548
+    ],
+    [
+     -0.8555108078161304,
+     -0.0789728098880666,
+     -0.5117270297806975,
+     1.631487225829073
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 480,
+   "width": 640
+  },
+  "wrist": {
+   "K": [
+    [
+     274.8747253417969,
+     0.0,
+     160.0
+    ],
+    [
+     0.0,
+     274.874755859375,
+     120.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 240,
+   "mounted_on": "panda_hand",
+   "offset_in_hand_m": [
+    0.07,
+    0.0,
+    0.02
+   ],
+   "width": 320
+  }
+ },
+ "episode_id": "s05-009",
+ "n_frames": 123,
+ "outcome": {
+  "frames": 123,
+  "phases": [
+   "approach",
+   "descend",
+   "close",
+   "lift",
+   "carry",
+   "lower",
+   "release",
+   "retreat"
+  ],
+  "script_done": true,
+  "wall_s": 14.33
+ },
+ "randomization": {
+  "distractors": [
+   {
+    "color": [
+     0.4401,
+     0.0717,
+     0.3129
+    ],
+    "kind": "cube",
+    "metallic": 0.316,
+    "roughness": 0.303,
+    "scale": [
+     1.0141,
+     1.0141,
+     1.2258
+    ],
+    "size_m": 0.0526,
+    "xy": [
+     0.3683,
+     0.2945
+    ],
+    "yaw_deg": 66.89
+   },
+   {
+    "color": [
+     0.1618,
+     0.4401,
+     0.1728
+    ],
+    "kind": "cube",
+    "metallic": 0.18,
+    "roughness": 0.581,
+    "scale": [
+     0.9032,
+     0.9032,
+     1.132
+    ],
+    "size_m": 0.0529,
+    "xy": [
+     0.575,
+     -0.2351
+    ],
+    "yaw_deg": 9.32
+   }
+  ],
+  "front_camera": {
+   "focal_mm": 16.237,
+   "look_at": [
+    0.4288,
+    -0.0349,
+    0.1507
+   ],
+   "position": [
+    1.4471,
+    0.0591,
+    0.7598
+   ]
+  },
+  "lighting": {
+   "dome_intensity": 584.4,
+   "key_azimuth_deg": -111.65,
+   "key_elevation_deg": 73.81,
+   "key_intensity": 1020.3,
+   "temperature_k": 6205.0
+  },
+  "place_xy": [
+   0.65,
+   0.0
+  ],
+  "seed": 208228139672372,
+  "table_material": "steel",
+  "target": {
+   "color": [
+    0.397,
+    0.3716,
+    0.14
+   ],
+   "kind": "cylinder",
+   "metallic": 0.129,
+   "roughness": 0.437,
+   "scale": [
+    1.0936,
+    1.0936,
+    1.1913
+   ],
+   "size_m": 0.0435,
+   "xy": [
+    0.4295,
+    -0.1933
+   ],
+   "yaw_deg": -84.38
+  }
+ },
+ "robot": {
+  "ee_link": "panda_rightfinger",
+  "joints": [
+   "panda_joint1",
+   "panda_joint2",
+   "panda_joint3",
+   "panda_joint4",
+   "panda_joint5",
+   "panda_joint6",
+   "panda_joint7",
+   "panda_finger_joint1",
+   "panda_finger_joint2"
+  ],
+  "lower": [
+   -2.8973000049591064,
+   -1.7627999782562256,
+   -2.8973000049591064,
+   -3.0717999935150146,
+   -2.8973000049591064,
+   -0.017500000074505806,
+   -2.8973000049591064,
+   0.0,
+   0.0
+  ],
+  "max_velocity": [
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.6100003719329834,
+   2.6100003719329834,
+   2.6100003719329834,
+   0.20000000298023224,
+   10.0
+  ],
+  "upper": [
+   2.8973000049591064,
+   1.7627999782562256,
+   2.8973000049591064,
+   -0.0697999969124794,
+   2.8973000049591064,
+   3.752500057220459,
+   2.8973000049591064,
+   0.03999999910593033,
+   0.03999999910593033
+  ],
+  "usd": "Isaac/Robots/Franka/franka.usd"
+ },
+ "scene": {
+  "family": "cylinders",
+  "id": "s05",
+  "layout": "plate_front",
+  "table_top_z": 0.0
+ },
+ "script": {
+  "grip_force_n": 1.96,
+  "waypoints": [
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.4295,
+     -0.1933,
+     0.1768
+    ],
+    "name": "approach",
+    "reach_m": 0.005
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.4295,
+     -0.1933,
+     0.0268
+    ],
+    "name": "descend",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.0,
+    "goal": null,
+    "name": "close",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.4295,
+     -0.1933,
+     0.25
+    ],
+    "name": "lift",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.65,
+     0.0,
+     0.25
+    ],
+    "name": "carry",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.65,
+     0.0,
+     0.0417
+    ],
+    "name": "lower",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.04,
+    "goal": null,
+    "name": "release",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.65,
+     0.0,
+     0.1917
+    ],
+    "name": "retreat",
+    "reach_m": 0.02
+   }
+  ],
+  "yaw_deg": 5.62
+ },
+ "segmentation": {
+  "labels": {
+   "1": "robot/panda_link4",
+   "10": "/World/defaultGroundPlane/Environment/Geometry",
+   "11": "distractor1",
+   "12": "robot/panda_link3",
+   "13": "robot/panda_link6",
+   "14": "robot/panda_hand",
+   "15": "table",
+   "17": "/World/PlaceMat",
+   "18": "INVALID",
+   "2": "robot/panda_rightfinger",
+   "3": "robot/panda_link1",
+   "36": "robot/panda_link7",
+   "37": "target",
+   "4": "robot/panda_link5",
+   "5": "robot/panda_leftfinger",
+   "6": "distractor0",
+   "8": "robot/panda_link2",
+   "9": "robot/panda_link0"
+  },
+  "robot_ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   12,
+   13,
+   14,
+   36
+  ]
+ },
+ "sim": {
+  "isaac_sim": "5.1.0.0",
+  "kit": "107.3.3+production.229672.69cbf6ad.gl",
+  "physics_hz": 60,
+  "record_hz": 10,
+  "renderer": "RaytracedLighting"
+ }
+}

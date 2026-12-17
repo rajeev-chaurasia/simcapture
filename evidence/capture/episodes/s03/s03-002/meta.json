@@ -1,0 +1,384 @@
+{
+ "cameras": {
+  "front": {
+   "K": [
+    [
+     542.9080810546875,
+     0.0,
+     320.0
+    ],
+    [
+     0.0,
+     542.9081420898438,
+     240.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "cam_from_world": [
+    [
+     0.021674128794976433,
+     0.9997650884787778,
+     -1.516476560992075e-08,
+     0.014171862357526623
+    ],
+    [
+     0.477606948774017,
+     -0.010354160155054304,
+     -0.8785126031254513,
+     -0.026204525091944996
+    ],
+    [
+     -0.8783062305504568,
+     0.01904098806535348,
+     -0.4777191707998987,
+     1.6627363349077382
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 480,
+   "width": 640
+  },
+  "wrist": {
+   "K": [
+    [
+     274.8747253417969,
+     0.0,
+     160.0
+    ],
+    [
+     0.0,
+     274.874755859375,
+     120.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "height": 240,
+   "mounted_on": "panda_hand",
+   "offset_in_hand_m": [
+    0.07,
+    0.0,
+    0.02
+   ],
+   "width": 320
+  }
+ },
+ "episode_id": "s03-002",
+ "n_frames": 177,
+ "outcome": {
+  "frames": 177,
+  "phases": [
+   "approach",
+   "descend",
+   "close",
+   "lift",
+   "carry",
+   "lower",
+   "release",
+   "retreat"
+  ],
+  "script_done": true,
+  "wall_s": 23.61
+ },
+ "randomization": {
+  "distractors": [
+   {
+    "color": [
+     0.3991,
+     0.3372,
+     0.1885
+    ],
+    "kind": "cube",
+    "metallic": 0.182,
+    "roughness": 0.584,
+    "scale": [
+     1.0561,
+     1.0561,
+     1.0125
+    ],
+    "size_m": 0.0597,
+    "xy": [
+     0.5939,
+     0.1422
+    ],
+    "yaw_deg": 151.08
+   },
+   {
+    "color": [
+     0.2869,
+     0.7979,
+     0.3502
+    ],
+    "kind": "cube",
+    "metallic": 0.217,
+    "roughness": 0.787,
+    "scale": [
+     0.8788,
+     0.8788,
+     0.9223
+    ],
+    "size_m": 0.0575,
+    "xy": [
+     0.6715,
+     -0.0343
+    ],
+    "yaw_deg": 80.44
+   },
+   {
+    "color": [
+     0.3633,
+     0.7232,
+     0.3732
+    ],
+    "kind": "cube",
+    "metallic": 0.267,
+    "roughness": 0.67,
+    "scale": [
+     1.0335,
+     1.0335,
+     1.0016
+    ],
+    "size_m": 0.0461,
+    "xy": [
+     0.5564,
+     -0.0849
+    ],
+    "yaw_deg": -71.95
+   }
+  ],
+  "front_camera": {
+   "focal_mm": 17.776,
+   "look_at": [
+    0.384,
+    -0.0225,
+    0.1792
+   ],
+   "position": [
+    1.4726,
+    -0.0461,
+    0.7713
+   ]
+  },
+  "lighting": {
+   "dome_intensity": 338.8,
+   "key_azimuth_deg": 13.1,
+   "key_elevation_deg": 47.54,
+   "key_intensity": 1137.8,
+   "temperature_k": 5922.0
+  },
+  "place_xy": [
+   0.45,
+   -0.3
+  ],
+  "seed": 241328843597790,
+  "table_material": "oak",
+  "target": {
+   "color": [
+    0.4216,
+    0.0304,
+    0.0689
+   ],
+   "kind": "cube",
+   "metallic": 0.174,
+   "roughness": 0.378,
+   "scale": [
+    1.0383,
+    1.0383,
+    0.8022
+   ],
+   "size_m": 0.0466,
+   "xy": [
+    0.4459,
+    0.0471
+   ],
+   "yaw_deg": -30.55
+  }
+ },
+ "robot": {
+  "ee_link": "panda_rightfinger",
+  "joints": [
+   "panda_joint1",
+   "panda_joint2",
+   "panda_joint3",
+   "panda_joint4",
+   "panda_joint5",
+   "panda_joint6",
+   "panda_joint7",
+   "panda_finger_joint1",
+   "panda_finger_joint2"
+  ],
+  "lower": [
+   -2.8973000049591064,
+   -1.7627999782562256,
+   -2.8973000049591064,
+   -3.0717999935150146,
+   -2.8973000049591064,
+   -0.017500000074505806,
+   -2.8973000049591064,
+   0.0,
+   0.0
+  ],
+  "max_velocity": [
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.174999952316284,
+   2.6100003719329834,
+   2.6100003719329834,
+   2.6100003719329834,
+   0.20000000298023224,
+   10.0
+  ],
+  "upper": [
+   2.8973000049591064,
+   1.7627999782562256,
+   2.8973000049591064,
+   -0.0697999969124794,
+   2.8973000049591064,
+   3.752500057220459,
+   2.8973000049591064,
+   0.03999999910593033,
+   0.03999999910593033
+  ],
+  "usd": "Isaac/Robots/Franka/franka.usd"
+ },
+ "scene": {
+  "family": "cubes",
+  "id": "s03",
+  "layout": "mat_right",
+  "table_top_z": 0.0
+ },
+ "script": {
+  "grip_force_n": 1.96,
+  "waypoints": [
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.4459,
+     0.0471,
+     0.1737
+    ],
+    "name": "approach",
+    "reach_m": 0.005
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.4459,
+     0.0471,
+     0.0237
+    ],
+    "name": "descend",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.0,
+    "goal": null,
+    "name": "close",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.4459,
+     0.0471,
+     0.25
+    ],
+    "name": "lift",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.45,
+     -0.3,
+     0.25
+    ],
+    "name": "carry",
+    "reach_m": 0.02
+   },
+   {
+    "fingers": 0.0,
+    "goal": [
+     0.45,
+     -0.3,
+     0.03
+    ],
+    "name": "lower",
+    "reach_m": 0.008
+   },
+   {
+    "fingers": 0.04,
+    "goal": null,
+    "name": "release",
+    "reach_m": 0
+   },
+   {
+    "fingers": 0.04,
+    "goal": [
+     0.45,
+     -0.3,
+     0.18
+    ],
+    "name": "retreat",
+    "reach_m": 0.02
+   }
+  ],
+  "yaw_deg": 59.45
+ },
+ "segmentation": {
+  "labels": {
+   "1": "/World/PlaceMat",
+   "10": "robot/panda_link6",
+   "11": "distractor1",
+   "12": "target",
+   "13": "robot/panda_link3",
+   "14": "robot/panda_leftfinger",
+   "15": "/World/defaultGroundPlane/Environment/Geometry",
+   "17": "robot/panda_link5",
+   "2": "robot/panda_link1",
+   "3": "robot/panda_hand",
+   "32": "INVALID",
+   "36": "robot/panda_link4",
+   "37": "robot/panda_link7",
+   "4": "robot/panda_rightfinger",
+   "5": "distractor0",
+   "6": "robot/panda_link2",
+   "7": "table",
+   "8": "distractor2",
+   "9": "robot/panda_link0"
+  },
+  "robot_ids": [
+   2,
+   3,
+   4,
+   6,
+   9,
+   10,
+   13,
+   14,
+   17,
+   36,
+   37
+  ]
+ },
+ "sim": {
+  "isaac_sim": "5.1.0.0",
+  "kit": "107.3.3+production.229672.69cbf6ad.gl",
+  "physics_hz": 60,
+  "record_hz": 10,
+  "renderer": "RaytracedLighting"
+ }
+}

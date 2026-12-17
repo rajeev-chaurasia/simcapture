@@ -1,0 +1,6 @@
+none: simcapture instances
+none: simcapture disks
+none: simcapture snapshots
+none: simcapture addresses
+none: simcapture buckets
+project clean

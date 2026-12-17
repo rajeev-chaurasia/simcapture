@@ -1,0 +1,12 @@
+{"episode_id": "s01-000", "final_target_diff_m": 0.0, "frames": [128, 128], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.1472, "same_parameters": true}
+{"episode_id": "s02-000", "final_target_diff_m": 0.0, "frames": [158, 158], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 0.8675, "same_parameters": true}
+{"episode_id": "s03-000", "final_target_diff_m": 0.0, "frames": [195, 195], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 0.892, "same_parameters": true}
+{"episode_id": "s04-000", "final_target_diff_m": 0.0, "frames": [172, 172], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.0265, "same_parameters": true}
+{"episode_id": "s05-000", "final_target_diff_m": 0.0, "frames": [181, 181], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 0.9496, "same_parameters": true}
+{"episode_id": "s06-000", "final_target_diff_m": 0.0, "frames": [140, 140], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 0.7499, "same_parameters": true}
+{"episode_id": "s07-000", "final_target_diff_m": 0.0, "frames": [166, 166], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.2274, "same_parameters": true}
+{"episode_id": "s08-000", "final_target_diff_m": 0.0, "frames": [113, 113], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.0608, "same_parameters": true}
+{"episode_id": "s09-000", "final_target_diff_m": 0.0, "frames": [144, 144], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.1525, "same_parameters": true}
+{"episode_id": "s10-000", "final_target_diff_m": 0.0, "frames": [132, 132], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.0359, "same_parameters": true}
+{"episode_id": "s11-000", "final_target_diff_m": 0.0, "frames": [121, 121], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.334, "same_parameters": true}
+{"episode_id": "s12-000", "final_target_diff_m": 0.0, "frames": [177, 177], "max_joint_diff_rad": 0.0, "mean_pixel_diff": 1.2301, "same_parameters": true}

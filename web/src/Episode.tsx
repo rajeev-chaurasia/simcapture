@@ -4,6 +4,8 @@ import { api, media, type EpisodeDetail } from "./api";
 import { CHECKS, Panel, Status, swatch } from "./ui";
 
 const KINDS = [["rgb", "Colour"], ["depth", "Depth"], ["seg", "Segmentation"]] as const;
+// Scanned household objects keep their own textures; only primitives take the sampled colour.
+const PRIMITIVES = ["cube", "cylinder", "capsule"];
 const LINE = ["#22d3ee", "#a78bfa", "#f472b6", "#fbbf24", "#34d399", "#60a5fa", "#f87171"];
 
 function Chart({ series, t, frame, label }: { series: number[][]; t: number[]; frame: number; label: string }) {
@@ -99,7 +101,16 @@ export function Episode({ id, back }: { id: string; back: () => void }) {
               <dt className="text-slate-400">Target</dt>
               <dd className="flex items-center gap-2 capitalize"><span className="h-3 w-3 rounded-full" style={{ background: swatch(r.target.color) }} />{r.target.kind.replace("_", " ")}</dd>
               <dt className="text-slate-400">Distractors</dt>
-              <dd className="flex gap-1.5">{r.distractors.length ? r.distractors.map((x, i) => <span key={i} className="h-3 w-3 rounded-full" style={{ background: swatch(x.color) }} title={x.kind} />) : "none"}</dd>
+              <dd className="flex flex-wrap gap-x-3 gap-y-1 capitalize">
+                {r.distractors.length
+                  ? r.distractors.map((x, i) => (
+                      <span key={i} className="flex items-center gap-1.5">
+                        {PRIMITIVES.includes(x.kind) && <span className="h-3 w-3 rounded-full" style={{ background: swatch(x.color) }} />}
+                        {x.kind.replace("_", " ")}
+                      </span>
+                    ))
+                  : "none"}
+              </dd>
               <dt className="text-slate-400">Table</dt><dd className="capitalize">{r.table_material.replace("_", " ")}</dd>
               <dt className="text-slate-400">Light</dt><dd>{Math.round(r.lighting.temperature_k)} K, {Math.round(r.lighting.dome_intensity)} intensity</dd>
               <dt className="text-slate-400">Key light</dt><dd>{Math.round(r.lighting.key_azimuth_deg)}° azimuth, {Math.round(r.lighting.key_elevation_deg)}° elevation</dd>

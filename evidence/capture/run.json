@@ -1,0 +1,12 @@
+{
+ "cloud": "Google Cloud, us-central1-c",
+ "command": "OMNI_KIT_ACCEPT_EULA=YES ~/isaac/bin/python -m simcapture.sim.capture /home/simcapture/run",
+ "config": "config/scenes.yaml",
+ "driver": "580.196.07",
+ "gpu": "NVIDIA L4",
+ "gpu_memory_mib": 23034,
+ "isaac_sim": "5.1.0.0",
+ "machine": "g2-standard-8 (8 vCPUs, on-demand)",
+ "renderer": "RaytracedLighting",
+ "started_utc": "2026-12-17T00:04:40Z"
+}

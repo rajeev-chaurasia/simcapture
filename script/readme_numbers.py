@@ -41,13 +41,16 @@ def table() -> str:
         f"| Passed every check | **{v['passed']} episodes, {v['frames_passed']:,} frames**,"
         f" from {v['scenes_with_passes']} of {c['scenes']} scenes |",
         "| Splits (by seed) | "
-        + ", ".join(f"{k} {x['episodes']} episodes / {x['frames']:,} frames" for k, x in sp.items())
+        + ", ".join(
+            f"{k} {sp[k]['episodes']} episodes / {sp[k]['frames']:,} frames"
+            for k in ("train", "val", "test")
+        )
         + " |",
         f"| Annotations | RGB, depth and instance segmentation from 2 cameras per frame;"
         f" {v['boxes']:,} 2D object boxes; joint states, actions, end-effector and object"
         " poses, contacts |",
         f"| Randomization | {c['unique_seeds']} distinct seeds; {c['table_materials']} table"
-        f" materials; dome light {c['dome_intensity_range'][0]:.0f} to"
+        f" materials; dome light intensity {c['dome_intensity_range'][0]:.0f} to"
         f" {c['dome_intensity_range'][1]:.0f}; targets "
         + ", ".join(f"{k} {n}" for k, n in c["target_kinds"].items())
         + " |",
@@ -55,10 +58,10 @@ def table() -> str:
         "| Check | Episodes failing |",
         "|---|---|",
     ]
-    out += [f"| {CHECK_NAMES[k]} | {n} |" for k, n in v["failed_by_check"].items()]
+    out += [f"| {name} | {v['failed_by_check'][k]} |" for k, name in CHECK_NAMES.items()]
     out += [
         "",
-        f"| Fault injected into each of the {f['episodes']} recorded episodes | Check meant"
+        f"| Fault injected into each of the {f['episodes']} episodes that passed | Check meant"
         " to catch it | Caught |",
         "|---|---|---|",
     ]
